@@ -5,3 +5,5 @@ learning python by doing this.
 learning cpp
 # 2025
 learning go
+# 2026
+learning ocaml

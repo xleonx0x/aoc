@@ -1,3 +1,6 @@
 *
 !/**/
 !*.*
+!dune
+!dune-project
+_build/
