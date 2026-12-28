@@ -12,7 +12,7 @@ let lines =
 
 let nums = List.map int_of_string lines
 
-let mult_three_ids most_common =
+let mult_three_ids ~most_common =
   let t = Hashtbl.create 16 in
   let f x =
     match Hashtbl.find_opt t x with
@@ -21,16 +21,14 @@ let mult_three_ids most_common =
   in
   List.iter f nums;
   match
-    List.map
-      (fun (x, y) -> x)
-      (List.sort
-         (fun (_, x) (_, y) ->
-           match most_common with true -> compare x y | false -> compare y x)
-         (Hashtbl.fold (fun k v l -> (k, v) :: l) t []))
+    Hashtbl.fold (fun k v l -> (k, v) :: l) t []
+    |> List.sort (fun (_, x) (_, y) ->
+        if most_common then compare y x else compare x y)
+    |> List.map fst
   with
   | x :: y :: z :: _ -> x * y * z
-  | _ -> -1
+  | _ -> failwith "less than 3 ids"
 
-let part1 () = mult_three_ids true
-let part2 () = mult_three_ids false
-let x = Printf.printf "part 1: %d\npart 2: %d" (part1 ()) (part2 ())
+let part1 () = mult_three_ids ~most_common:true
+let part2 () = mult_three_ids ~most_common:false
+let () = Printf.printf "part 1: %d\npart 2: %d\n" (part1 ()) (part2 ())
